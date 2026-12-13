@@ -81,9 +81,7 @@ The server asks Gemini for structured JSON, validates it, and then returns this 
 
 The browser safely renders text with DOM APIs. The server validates form input, keeps the API key private, treats recipient text as untrusted context, and validates the model response before returning it.
 
-## Demo script
-
-Use this during the three-minute presentation:
+## TryItOut
 
 1. Introduce the problem: “Buying a meaningful gift is hard when you have a budget and too many options.”
 2. Enter:
@@ -95,7 +93,6 @@ Use this during the three-minute presentation:
 4. Read one opinion from each elf, then reveal Santa's pick.
 5. Switch to **Check my idea** and enter `Wireless headphones and a handwritten card`.
 6. Save a result to show the Nice List feature.
-7. Explain that the app uses structured AI output for live recommendations and has an offline fallback for reliable demos.
 
 ## Acknowledgement
 
