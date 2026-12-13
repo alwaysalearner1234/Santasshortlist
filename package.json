@@ -1,0 +1,13 @@
+{
+  "name": "santas-shortlist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An AI-ready Christmas gift finder where three elves debate and Santa chooses a gift.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "npx vercel dev",
+    "deploy": "npx vercel"
+  }
+}

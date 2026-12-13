@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Santa's Shortlist is an AI-ready Christmas gift finder where three elves debate and Santa chooses the final present."
+    />
+    <title>Santa's Shortlist | Find a gift worth arguing over</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="snow-layer" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Santa's Shortlist home">
+        <span class="brand-mark" aria-hidden="true">🎅</span>
+        <span>
+          <strong>Santa's</strong>
+          <small>Shortlist</small>
+        </span>
+      </a>
+      <div class="header-status" id="connectionStatus" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Workshop demo mode</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">NORTH POLE GIFT INTELLIGENCE</p>
+          <h1 id="heroTitle">Find a gift. Let the elves fight about it.</h1>
+          <p class="hero-description">
+            Tell the workshop who you are shopping for. The Practical, Sentimental,
+            and Chaotic Elves make their case. Santa makes the final call.
+          </p>
+          <div class="hero-badges" aria-label="Application features">
+            <span>✦ Budget-aware ideas</span>
+            <span>✦ Three elf opinions</span>
+            <span>✦ Santa-approved verdict</span>
+          </div>
+        </div>
+
+        <aside class="hero-council" aria-label="The gift council">
+          <p class="council-label">Tonight's council</p>
+          <div class="hero-elves">
+            <div class="hero-elf practical-elf">
+              <span aria-hidden="true">🧝</span>
+              <strong>Pip</strong>
+              <small>Practical</small>
+            </div>
+            <div class="hero-elf sentimental-elf">
+              <span aria-hidden="true">🧝‍♀️</span>
+              <strong>Holly</strong>
+              <small>Sentimental</small>
+            </div>
+            <div class="hero-elf chaotic-elf">
+              <span aria-hidden="true">🧝‍♂️</span>
+              <strong>Jinx</strong>
+              <small>Chaotic</small>
+            </div>
+          </div>
+          <div class="santa-peek">
+            <span aria-hidden="true">🎅</span>
+            <p><strong>Santa is listening.</strong><br />Make your case count.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="court-layout" aria-label="Gift finder">
+        <aside class="planner-card">
+          <div class="planner-heading">
+            <p class="eyebrow">OPEN A CASE</p>
+            <h2>Who needs a little Christmas magic?</h2>
+          </div>
+
+          <div class="mode-switcher" role="tablist" aria-label="Gift tool mode">
+            <button
+              class="mode-tab is-active"
+              type="button"
+              id="finderTab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="giftForm"
+              data-mode="finder"
+            >
+              Find a gift
+            </button>
+            <button
+              class="mode-tab"
+              type="button"
+              id="regretTab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="giftForm"
+              data-mode="regret"
+            >
+              Check my idea
+            </button>
+          </div>
+
+          <form id="giftForm" novalidate>
+            <input id="formMode" name="mode" type="hidden" value="finder" />
+
+            <div class="form-grid">
+              <label class="field field-full" for="recipient">
+                <span>Recipient's name <b aria-hidden="true">*</b></span>
+                <input
+                  id="recipient"
+                  name="recipient"
+                  type="text"
+                  maxlength="50"
+                  autocomplete="off"
+                  placeholder="e.g. Maya"
+                  required
+                />
+              </label>
+
+              <label class="field" for="relationship">
+                <span>They are my</span>
+                <select id="relationship" name="relationship">
+                  <option>Friend</option>
+                  <option>Sibling</option>
+                  <option>Parent</option>
+                  <option>Partner</option>
+                  <option>Classmate</option>
+                  <option>Teacher</option>
+                  <option>Other</option>
+                </select>
+              </label>
+
+              <label class="field" for="occasion">
+                <span>Occasion</span>
+                <select id="occasion" name="occasion">
+                  <option>Christmas</option>
+                  <option>Secret Santa</option>
+                  <option>Birthday</option>
+                  <option>Just because</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="finderFields">
+              <label class="field field-full" for="interests">
+                <span>What are they into? <b aria-hidden="true">*</b></span>
+                <textarea
+                  id="interests"
+                  name="interests"
+                  rows="3"
+                  maxlength="280"
+                  placeholder="Drawing, anime, cozy games, baking, football..."
+                  required
+                ></textarea>
+                <small>Add hobbies, favorite things, or a small memory you share.</small>
+              </label>
+            </div>
+
+            <div id="regretFields" hidden>
+              <label class="field field-full" for="giftIdea">
+                <span>What gift are you considering? <b aria-hidden="true">*</b></span>
+                <textarea
+                  id="giftIdea"
+                  name="giftIdea"
+                  rows="3"
+                  maxlength="280"
+                  placeholder="e.g. Wireless headphones and a handwritten card"
+                ></textarea>
+                <small>The elves will test whether it is useful, personal, and fun.</small>
+              </label>
+
+              <label class="field field-full" for="regretContext">
+                <span>Anything else the council should know?</span>
+                <input
+                  id="regretContext"
+                  name="regretContext"
+                  type="text"
+                  maxlength="160"
+                  placeholder="They already own a lot of gadgets."
+                />
+              </label>
+            </div>
+
+            <div class="form-grid budget-grid">
+              <label class="field" for="budget">
+                <span>Maximum budget <b aria-hidden="true">*</b></span>
+                <input
+                  id="budget"
+                  name="budget"
+                  type="number"
+                  min="50"
+                  max="1000000"
+                  step="50"
+                  value="1000"
+                  inputmode="decimal"
+                  required
+                />
+              </label>
+
+              <label class="field" for="currency">
+                <span>Currency</span>
+                <select id="currency" name="currency">
+                  <option value="INR">₹ INR</option>
+                  <option value="USD">$ USD</option>
+                  <option value="EUR">€ EUR</option>
+                  <option value="GBP">£ GBP</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="preference-fieldset">
+              <legend>What should Santa prioritize?</legend>
+              <div class="preference-options">
+                <label class="preference-chip">
+                  <input type="checkbox" name="priorities" value="Useful" checked />
+                  <span>Useful</span>
+                </label>
+                <label class="preference-chip">
+                  <input type="checkbox" name="priorities" value="Personal" checked />
+                  <span>Personal</span>
+                </label>
+                <label class="preference-chip">
+                  <input type="checkbox" name="priorities" value="Surprising" />
+                  <span>Surprising</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button class="primary-button" id="generateButton" type="submit">
+              <span class="button-icon" aria-hidden="true">✦</span>
+              <span id="generateButtonText">Call the gift council</span>
+            </button>
+            <p class="privacy-note">
+              Offline demo mode stays in this browser. A deployed AI endpoint receives
+              your form details to create live suggestions.
+            </p>
+          </form>
+        </aside>
+
+        <section class="results-panel" aria-labelledby="resultsTitle" aria-live="polite" aria-busy="false">
+          <div class="result-panel-heading">
+            <div>
+              <p class="eyebrow">THE VERDICT</p>
+              <h2 id="resultsTitle">The council is ready</h2>
+            </div>
+            <span class="result-sparkle" aria-hidden="true">✧</span>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration" aria-hidden="true">
+              <span class="empty-gift">🎁</span>
+              <span class="empty-star star-one">✦</span>
+              <span class="empty-star star-two">✧</span>
+              <span class="empty-star star-three">✦</span>
+            </div>
+            <h3>Open a case to begin</h3>
+            <p>
+              Give the council a person, a budget, and a few clues. They will turn the
+              workshop upside down finding the right gift.
+            </p>
+          </div>
+
+          <div class="loading-state" id="loadingState" hidden>
+            <div class="loading-orbit" aria-hidden="true"><span>🎁</span></div>
+            <h3>The elves are arguing…</h3>
+            <p>Pip is checking the budget. Holly is getting emotional. Jinx has an idea.</p>
+          </div>
+
+          <div id="resultContent" hidden>
+            <div class="case-summary" id="caseSummary"></div>
+
+            <section aria-labelledby="giftIdeasTitle">
+              <div class="section-heading">
+                <h3 id="giftIdeasTitle">Three gifts on the table</h3>
+                <span id="budgetLabel"></span>
+              </div>
+              <div class="gift-grid" id="giftGrid"></div>
+            </section>
+
+            <section class="debate-section" aria-labelledby="debateTitle">
+              <div class="section-heading">
+                <h3 id="debateTitle">The council speaks</h3>
+                <span>Choose your side</span>
+              </div>
+              <div class="debate-grid" id="debateGrid"></div>
+            </section>
+
+            <section class="santa-verdict" aria-labelledby="santaVerdictTitle">
+              <div class="santa-avatar" aria-hidden="true">🎅</div>
+              <div class="santa-verdict-copy">
+                <p>SANTA'S FINAL PICK</p>
+                <h3 id="santaVerdictTitle"></h3>
+                <p id="santaReason"></p>
+              </div>
+              <span class="approval-stamp">APPROVED</span>
+            </section>
+
+            <div class="result-actions">
+              <button class="secondary-button" type="button" id="askAgainButton">
+                <span aria-hidden="true">↻</span> Ask the elves again
+              </button>
+              <button class="save-button" type="button" id="saveButton">
+                <span aria-hidden="true">♡</span> Save this idea
+              </button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="saved-section" aria-labelledby="savedTitle">
+        <div class="saved-heading">
+          <div>
+            <p class="eyebrow">YOUR NICE LIST</p>
+            <h2 id="savedTitle">Saved gift ideas</h2>
+          </div>
+          <p>Keep the council's best calls for later.</p>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Made in the North Pole workshop</span>
+      <span aria-hidden="true">•</span>
+      <span>Built for thoughtful gifting</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
