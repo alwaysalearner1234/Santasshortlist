@@ -2,6 +2,7 @@
   "use strict";
 
   const API_ENDPOINT = "/api/gifts";
+  const LIVE_REQUEST_TIMEOUT_MS = 6000;
   const SAVED_CASES_KEY = "santas-shortlist-saved-cases-v1";
   const MAX_SAVED_CASES = 9;
 
@@ -177,6 +178,7 @@
   let currentResult = null;
   let generationCount = 0;
   let activeRequest = 0;
+  let liveEndpointUnavailable = window.location.protocol === "file:";
 
   initialise();
 
@@ -286,10 +288,15 @@
     const startedAt = Date.now();
 
     try {
+      if (liveEndpointUnavailable) {
+        throw new Error("Live AI endpoint is unavailable for this session.");
+      }
+
       const response = await requestLiveVerdict(input, generationCount);
       result = normalizeLiveResult(response, input);
       source = "live";
     } catch (_error) {
+      liveEndpointUnavailable = true;
       result = createWorkshopResult(input, generationCount);
     }
 
@@ -323,7 +330,7 @@
 
   async function requestLiveVerdict(input, variation) {
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 18000);
+    const timeout = window.setTimeout(() => controller.abort(), LIVE_REQUEST_TIMEOUT_MS);
 
     try {
       const response = await fetch(API_ENDPOINT, {
