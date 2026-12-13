@@ -2,7 +2,6 @@
 
 A Christmas gift-finder web app where Pip the Practical Elf, Holly the Sentimental Elf, and Jinx the Chaotic Elf argue over gift ideas before Santa makes the final call.
 
-It is built for the **AI Sprouts Winter Hackathon** challenge. The app works immediately in an offline workshop-demo mode and uses Google Gemini for fresh AI suggestions after deployment.
 
 ## What it does
 
@@ -97,3 +96,5 @@ The browser safely renders text with DOM APIs. The server validates form input, 
 ## Acknowledgement
 
 Estimated prices are planning guides, not store quotations. Check local pricing and availability before buying a gift.
+
+Built for the **AI Sprouts Winter Hackathon** challenge. The app works immediately in an offline workshop-demo mode and uses Google Gemini for fresh AI suggestions after deployment.
